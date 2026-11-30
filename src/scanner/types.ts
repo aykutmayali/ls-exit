@@ -73,3 +73,80 @@ export interface ScanOptions {
   ignoreDirs?: string[];
   maxFileSizeBytes?: number;
 }
+
+// Artifact scanning types
+export type ArtifactKind =
+  | "asar"
+  | "jar"
+  | "zip"
+  | "dll"
+  | "exe"
+  | "binary"
+  | "nested";
+
+export interface ArtifactFinding {
+  ruleId: string;
+  title: string;
+  category: FindingCategory;
+  severity: Severity;
+  artifactPath: string;
+  innerPath?: string;
+  artifactKind: ArtifactKind;
+  matchedText: string;
+  contextSnippet: string;
+  migrationHint: string;
+}
+
+export interface ArtifactSummary {
+  totalFindings: number;
+  artifactsScanned: number;
+  artifactsWithFindings: number;
+  bySeverity: Record<Severity, number>;
+  byCategory: Record<FindingCategory, number>;
+  byArtifactKind: Partial<Record<ArtifactKind, number>>;
+}
+
+export interface ArtifactScanReport {
+  schemaVersion: "1.0.0";
+  generatedAt: string;
+  rootPath: string;
+  targetProvider: TargetProvider;
+  deadline: "2027-03-31";
+  summary: ArtifactSummary;
+  findings: ArtifactFinding[];
+}
+
+export interface ArtifactScanOptions {
+  rootPath: string;
+  targetProvider?: TargetProvider;
+  maxDepth?: number;
+  maxFileSizeBytes?: number;
+}
+
+// Git tag scanning types
+export interface TagScanResult {
+  tag: string;
+  commitHash: string;
+  date?: string;
+  findings: ScanFinding[];
+  summary: {
+    totalFindings: number;
+    bySeverity: Record<Severity, number>;
+    hasLemonSqueezy: boolean;
+  };
+}
+
+export interface TagScanReport {
+  schemaVersion: "1.0.0";
+  generatedAt: string;
+  rootPath: string;
+  targetProvider: TargetProvider;
+  deadline: "2027-03-31";
+  tagPattern: string;
+  tags: TagScanResult[];
+  summary: {
+    tagsScanned: number;
+    tagsWithFindings: number;
+    totalFindings: number;
+  };
+}

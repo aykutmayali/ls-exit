@@ -1,7 +1,9 @@
 export { scanRepository, shouldFailForSeverity } from "./scanner/scanner.js";
 export { formatJsonReport, formatMarkdownReport } from "./scanner/reporters.js";
 export { SCAN_RULES } from "./scanner/rules.js";
-export type { FindingCategory, LanguageKind, ScanFinding, ScanOptions, ScanReport, ScanRule, ScanSummary, Severity, TargetProvider } from "./scanner/types.js";
+export { formatArtifactJsonReport, formatArtifactMarkdownReport, scanArtifacts } from "./scanner/artifact-scanner.js";
+export { formatTagJsonReport, formatTagMarkdownReport, scanTags } from "./scanner/tag-scanner.js";
+export type { ArtifactFinding, ArtifactKind, ArtifactScanOptions, ArtifactScanReport, ArtifactSummary, FindingCategory, LanguageKind, ScanFinding, ScanOptions, ScanReport, ScanRule, ScanSummary, Severity, TagScanReport, TagScanResult, TargetProvider } from "./scanner/types.js";
 export { PolarBillingProvider, verifyPolarWebhookSignature } from "./adapter/polar.js";
 export type { PolarProviderConfig } from "./adapter/polar.js";
 export { DualProviderRouter, verifyAndNormalizeLemonSqueezyWebhook } from "./adapter/dual-router.js";
