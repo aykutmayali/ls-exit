@@ -1,7 +1,22 @@
 export { scanRepository, shouldFailForSeverity } from "./scanner/scanner.js";
 export { formatJsonReport, formatMarkdownReport } from "./scanner/reporters.js";
 export { SCAN_RULES } from "./scanner/rules.js";
+export {
+  formatArtifactJsonReport,
+  formatArtifactMarkdownReport,
+  scanArtifacts
+} from "./scanner/artifact-scanner.js";
+export {
+  formatTagJsonReport,
+  formatTagMarkdownReport,
+  scanTags
+} from "./scanner/tag-scanner.js";
 export type {
+  ArtifactFinding,
+  ArtifactKind,
+  ArtifactScanOptions,
+  ArtifactScanReport,
+  ArtifactSummary,
   FindingCategory,
   LanguageKind,
   ScanFinding,
@@ -10,6 +25,8 @@ export type {
   ScanRule,
   ScanSummary,
   Severity,
+  TagScanReport,
+  TagScanResult,
   TargetProvider
 } from "./scanner/types.js";
 
