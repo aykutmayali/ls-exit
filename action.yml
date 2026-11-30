@@ -1,5 +1,5 @@
 name: "ls-exit Lemon Squeezy Migration Scanner"
-description: "Scan repositories for Lemon Squeezy APIs, webhooks, SDKs, checkout links, and license keys ahead of the March 31, 2027 shutdown."
+description: "Find Lemon Squeezy APIs, webhooks, checkout links and license keys in your code before the March 31, 2027 shutdown."
 author: "Aykut Mayali"
 branding:
   icon: "alert-triangle"
